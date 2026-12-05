@@ -5,7 +5,9 @@ import type { Backend, CloudUser, Remote, RemoteMeta } from './backend';
 
 export const FIREBASE_CONFIG = {
   apiKey: 'AIzaSyAYXlJoL44SLlkBEIBqeFbX7twjxWFWPyM',
-  authDomain: 'reckip-spend-prod.firebaseapp.com',
+  // On spend.reckip.com (Firebase Hosting) Google sign-in runs through our own domain, so the
+  // browser doesn't block it as third-party; elsewhere it uses the default Firebase domain.
+  authDomain: typeof location !== 'undefined' && location.hostname === 'spend.reckip.com' ? 'spend.reckip.com' : 'reckip-spend-prod.firebaseapp.com',
   projectId: 'reckip-spend-prod',
   storageBucket: 'reckip-spend-prod.firebasestorage.app',
   messagingSenderId: '902820332752',
